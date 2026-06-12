@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SyncSpace — Real-Time Collaboration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles/landing.css"/>
+</head>
+<body>
+
+
+<header class="topbar">
+  
+  <a href="#" class="topbar-logo" onclick="showPage('home');return false">
+    <img src="../assects/logo.jpeg" alt="SyncSpace Logo" style="height: 28px; width: auto;">
+  </a>
+
+  <nav>
+    <ul class="nav-links">
+      <button class="menu-item active" onclick="showPage('home')">Home</button>
+      <button class="menu-item" onclick="showPage('features')">Features</button>
+      <button class="menu-item" onclick="showPage('how')">How It Works</button>
+      <button class="menu-item" onclick="showPage('about')">About</button>
+    </ul>
+  </nav>
+
+  <div class="topbar-space"></div>
+
+  <div class="topbar-auth">
+    <button onclick="showLoginModal()" class="btn-login">
+      Login
+    </button>
+    <button onclick="showSignupModal()" class="btn-signup">
+      Sign Up 
+    </button>
+  </div>
+</header>
+
+
+<div class="login-modal-backdrop" id="login-modal-backdrop" onclick="closeLoginModal()"></div>
+<div class="login-modal" id="login-modal">
+  <button class="login-modal-close" onclick="closeLoginModal()">✕</button>
+  <div class="login-modal-content">
+    
+    <p class="login-modal-subheading">Login in to your account</p>
+
+    <div class="login-field">
+      <input type="email" placeholder="Email Address" autocomplete="email">
+    </div>
+
+    <div class="login-field">
+      <input type="password" id="modalPwdInput" placeholder="Password" autocomplete="current-password">
+      <button class="login-eye-btn" onclick="toggleModalPwd()" aria-label="Toggle password">
+        <svg id="modalEyeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="login-options-row">
+      <label class="login-remember">
+        <input type="checkbox"> Remember me
+      </label>
+      <a href="#" class="login-forgot">Forgot password?</a>
+    </div>
+
+    <button class="login-btn-signin">Sign In</button>
+
+    <div class="login-divider"><span>or continue with</span></div>
+
+    <div class="login-social-row">
+      <button class="login-btn-social">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Google
+      </button>
+      <button class="login-btn-social">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#24292e">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        GitHub
+      </button>
+    </div>
+
+    <p class="login-signup-line">Don't have an account? <a href="#" onclick="closeLoginModal();showSignupModal();return false">Sign up</a></p>
+  </div>
+</div>
+
+
+<div class="signup-modal-backdrop" id="signup-modal-backdrop" onclick="closeSignupModal()"></div>
+<div class="signup-modal" id="signup-modal">
+  <button class="signup-modal-close" onclick="closeSignupModal()">✕</button>
+  <div class="signup-modal-content">
+    <h1 class="signup-modal-heading">Create Account</h1>
+    <p class="signup-modal-subheading">Sign up to get started</p>
+
+    <div class="signup-field">
+      <input type="text" placeholder="Full Name" autocomplete="name">
+    </div>
+
+    <div class="signup-field">
+      <input type="email" placeholder="Email Address" autocomplete="email">
+    </div>
+
+    <div class="signup-field">
+      <input type="password" id="signupPwdInput" placeholder="Password" autocomplete="new-password">
+      <button class="signup-eye-btn" onclick="toggleSignupPwd()" aria-label="Toggle password">
+        <svg id="signupEyeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="signup-field">
+      <input type="password" id="signupConfirmPwdInput" placeholder="Confirm Password" autocomplete="new-password">
+      <button class="signup-eye-btn" onclick="toggleSignupConfirmPwd()" aria-label="Toggle password">
+        <svg id="signupConfirmEyeIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="signup-terms">
+      <label class="signup-checkbox">
+        <input type="checkbox"> I agree to Terms &amp; Privacy Policy
+      </label>
+    </div>
+
+    <button class="signup-btn-create">Create Account</button>
+
+    <div class="signup-divider"><span>or continue with</span></div>
+
+    <div class="signup-social-row">
+      <button class="signup-btn-social">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Google
+      </button>
+      <button class="signup-btn-social">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#24292e">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        GitHub
+      </button>
+    </div>
+
+    <p class="signup-login-line">Already have an account? <a href="#" onclick="closeSignupModal();showLoginModal();return false">login</a></p>
+  </div>
+</div>
+
+
+
+<main>
+  <div class="page-wrap">
+
+
+  <div class="page active" id="page-home">
+    <div class="home-layout">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+
+      <div class="hero-left">
+        <h1 class="hero-title">
+          Real Time<br>
+          <span class="grad">Collaboration Tool</span>
+        </h1>
+        <p class="hero-sub">
+        SyncSpace is a real-time collaboration platform designed to bring teams together in one unified workspace. It combines the power of chat, task management, document editing, and productivity tools into a single web application. Instead of switching between multiple apps, users can communicate, plan, and work together seamlessly in real time.
+        </p>
+        <div class="hero-cta">
+         
+          <button class="cta-ghost" onclick="showPage('features')">
+            See features ↓
+          </button>
+        </div>
+       
+      </div>
+
+    
+      <div class="hero-right">
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(43,125,233,0.12)">💬</div>
+          <div>
+            <div class="feat-name">Live Chat</div>
+           
+            <div class="live-badge" style="background:rgba(34,197,94,0.1);border:0.5px solid rgba(34,197,94,0.2);color:var(--success)">
+              <a>4 members online</a>
+              <span class="live-dot" style="background:var(--success)"></span>
+            </div>
+          </div>
+       
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(124,111,247,0.12)">🤖</div>
+          <div>
+            <div class="feat-name">AI Writing Assistant</div>
+            
+            <div class="typing-line">
+              <span class="typing-word" id="typing-word"></span>
+              <span class="tcursor"></span>
+            </div>
+          </div>
+         
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(245,158,11,0.12)">📋</div>
+          <div style="flex:1">
+            <div class="feat-name">Kanban Board</div>
+            <div class="feat-desc">Drag & drop cards To Do → Done. Live sync for all members.</div>
+            <div class="prog-bar"><div class="prog-fill"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px">
+              
+              <span style="font-size:9px;color:var(--muted)" id="prog-pct">0%</span>
+            </div>
+          </div>
+         
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(34,197,94,0.1)">📹</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;flex:1">
+            <div>
+              <div class="feat-name">Video & Voice Calls</div>
+              
+            </div>
+            <div class="orbit-wrap" style="flex-shrink:0;margin-top:2px">
+              <div class="orbit-c"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+              
+            </div>
+          </div>
+        
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(239,68,68,0.1)">📄</div>
+          <div>
+            <div class="feat-name">Collaborative Docs</div>
+           
+            <div class="live-badge" style="background:rgba(239,68,68,0.08);border:0.5px solid rgba(239,68,68,0.2);color:#f87171">
+              <span class="live-dot" style="background:#f87171;box-shadow:0 0 6px #f87171"></span>3 editors live
+            </div>
+          </div>
+          
+        </div>
+
+      </div>
+    </div>
+
+    
+  </div>
+
+
+  <div class="page" id="page-features">
+    <div class="feat-page">
+      <div class="feat-grid">
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(43,125,233,0.12)">💬</div>
+          <div class="fg-name">Live Chat</div>
+          <p class="fg-desc">Real-time messaging for your team.</p>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(239,68,68,0.1)">📄</div>
+          <div class="fg-name">Collaborative Docs</div>
+          <p class="fg-desc">Live Collaborative Document Editing.</p>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(245,158,11,0.12)">📋</div>
+          <div class="fg-name">Kanban Board</div>
+          <p class="fg-desc">Drag & drop task cards across columns. Labels, assignees, due dates, live card sync.</p>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(124,111,247,0.12)">🤖</div>
+          <div class="fg-name">AI Writing Assistant</div>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(0,212,255,0.08)">💻</div>
+          <div class="fg-name">Live Code Editor</div>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(34,197,94,0.1)">📹</div>
+          <div class="fg-name">Video & Voice Calls</div>
+        </div>
+        <div class="fg-card">
+                    <div class="fg-name">Analytics Dashboard</div>
+          <p class="fg-desc">Team productivity charts</p>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(43,125,233,0.1)">🔔</div>
+          <div class="fg-name">Real-time Notifications</div>
+          <p class="fg-desc">Instant in-app alerts for mentions, assignments, edits.</p>
+        </div>
+        <div class="fg-card">
+            nbig <div class="fg-icon" style="background:rgba(124,111,247,0.1)">🏢</div>
+          <div class="fg-name">Workspace Management</div>
+          <p class="fg-desc">Create workspaces, invite by email, assign roles: Owner, Admin, Member, Guest.</p>
+        </div>
+        <div class="fg-card">
+          <div class="fg-icon" style="background:rgba(239,68,68,0.08)">📎</div>
+          <div class="fg-name">File Sharing</div>
+          <p class="fg-desc">Upload images & files in chat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <div class="page" id="page-how">
+    <div class="how-page">
+      <h1 class="heading">How It Works?</h1>
+        <p class="hero-sub">
+          SyncSpace makes teamwork simple, fast, and organized.</p>
+        <h2 class="heading">Here's how you can get started and use it effectively:</h2> 
+        
+      <div class="how-steps-grid">
+        <div class="fg-card">
+          <div class="heading">Step-1</div>
+          <div class="hero-sub">Create Workspace</div>
+          <p class="step-desc">Register for free and set up your team workspace in seconds. No card required.</p>
+        </div>
+        
+        <div class="fg-card">
+          <div class="heading">Step-2</div>
+          <div class="hero-sub">Invite Teammates</div>
+          <p class="step-desc">Paste emails, send invites, assign roles. Everyone joins the workspace instantly.</p>
+        </div>
+        <div class="fg-card">
+          <div class="heading">Step-3</div>
+          <div class="hero-sub">Collaborate Live</div>
+          <p class="step-desc">Chat, edit docs together, build kanban boards — all updating live via Socket.io.</p>
+        </div>
+        <div class="fg-card">
+          <div class="heading">Step-4</div>
+          <div class="hero-sub">Track Progress</div>
+          <p class="step-desc">View analytics, monitor sprint tasks, keep your whole team perfectly in sync.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-about">
+    <div class="about-page">
+      
+     <div class="heading">About SyncSpace</div>
+     <a class="hero-sub">SyncSpace is a modern real-time collaboration platform designed for students, developers, startups, and remote teams. Our mission is to simplify teamwork by bringing communication, task management, documentation, and productivity tools into one unified workspace.
+
+        Instead of switching between multiple apps for chatting, managing tasks, sharing files, and writing documents, SyncSpace provides everything in a single seamless platform.</a>
+    <div class="team-title">
+      <div class="team-icon">👥</div>
+      <div class="team-text">Our Team</div>
+    </div>
+     
+      
+
+      <div class="team-grid">
+        <div class="fg-card">
+          
+          <div class="t-av" style="background:linear-gradient(135deg,#0f3460,#1a6bc4)">M1</div>
+          <div class="t-name">Dipin Shrestha</div>
+          <div class="t-role">Full Stack Lead</div>
+          <span class="t-tag" style="background:rgba(43,125,233,0.12);color:#5aa3e8">MERN Stack</span>
+        </div>
+        <div class="fg-card">
+          <div class="t-av" style="background:linear-gradient(135deg,#1a6bc4,#2b7de9)">M2</div>
+          <div class="t-name">Kritika Shrestha</div>
+          <div class="t-role">Frontend UI Dev</div>
+          <span class="t-tag" style="background:rgba(34,197,94,0.1);color:#4ade80">HTML/CSS/JS</span>
+        </div>
+        <div class="fg-card">
+          <div class="t-av" style="background:linear-gradient(135deg,#534AB7,#7c6ff7)">M3</div>
+          <div class="t-name">Khagendra Rai Kulung</div>
+          <div class="t-role">Board & Docs Dev</div>
+          <span class="t-tag" style="background:rgba(124,111,247,0.15);color:#a78bfa">Board + Report</span>
+        </div>
+        <div class="fg-card">
+          <div class="t-av" style="background:linear-gradient(135deg,#854F0B,#f59e0b)">M4</div>
+          <div class="t-name">Urbashi Pandit</div>
+          <div class="t-role">Design & Docs Lead</div>
+          <span class="t-tag" style="background:rgba(245,158,11,0.12);color:#fbbf24">Design + PPT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+<script src="../js/landing.js"></script>
+
+</body>
+</html>

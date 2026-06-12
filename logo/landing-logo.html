@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>SyncSpace — Real-Time Collaboration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="landing-logo.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     TOP BAR
+═══════════════════════════════ -->
+<header class="topbar">
+  <!-- Hamburger — far left -->
+  <button class="ham-btn" id="ham-btn" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Logo — right of hamburger -->
+  <a href="#" class="topbar-logo" onclick="showPage('home');return false">
+    <span class="s">Sync</span><span class="p">Space</span>
+  </a>
+
+  <!-- Flexible space -->
+  <div class="topbar-space"></div>
+
+  <!-- Login + Signup — far right -->
+  <div class="topbar-auth">
+    <a href="login.html" class="btn-login">
+      Login
+    </a>
+    <a href="register.html" class="btn-signup">
+      Sign Up Free ✦
+    </a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════
+     DRAWER OVERLAY
+═══════════════════════════════ -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+
+<!-- ═══════════════════════════════
+     LEFT DRAWER
+═══════════════════════════════ -->
+<nav class="drawer" id="drawer">
+  <div class="drawer-nav">
+    <div class="drawer-section-label">Navigation</div>
+
+    <button class="nav-btn active" id="btn-home" onclick="showPage('home')">
+      <span class="nb-icon">🏠</span>
+      Home
+      <span class="nb-arrow">›</span>
+    </button>
+
+    <button class="nav-btn" id="btn-features" onclick="showPage('features')">
+      <span class="nb-icon">⚡</span>
+      Features
+      <span class="nb-arrow">›</span>
+    </button>
+
+    <button class="nav-btn" id="btn-how" onclick="showPage('how')">
+      <span class="nb-icon">🗺️</span>
+      How It Works
+      <span class="nb-arrow">›</span>
+    </button>
+
+    <button class="nav-btn" id="btn-about" onclick="showPage('about')">
+      <span class="nb-icon">👥</span>
+      About
+      <span class="nb-arrow">›</span>
+    </button>
+  </div>
+
+  <div class="drawer-footer">
+    <div class="drawer-footer-info">
+      <div class="df-icon">✦</div>
+      <div class="df-text">
+        <div class="df-title">SyncSpace</div>
+        <div class="df-sub">CE Final Project · 2025</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     PAGE CONTENT — right side
+═══════════════════════════════ -->
+<div class="page-wrap">
+
+  <!-- ── HOME ── -->
+  <div class="page active" id="page-home">
+    <div class="home-layout">
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+
+      <!-- Left: headline -->
+      <div class="hero-left">
+        <div class="h-pill">
+          <span class="dot"></span>
+         Welcome To Syncspace
+        </div>
+        <h1 class="hero-title">
+          Your team,<br>
+          <span class="grad">fully in sync.</span>
+        </h1>
+        <p class="hero-sub">
+          SyncSpace replaces <strong>Slack, Notion &amp; Trello</strong> with
+          one free platform. Real-time chat, docs, boards and AI — all in one place.
+        </p>
+        <div class="hero-cta">
+          <a href="register.html" class="cta-main">
+            Get started free
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <button class="cta-ghost" onclick="showPage('features')">
+            See features ↓
+          </button>
+        </div>
+        <div class="trust">
+          <div class="trust-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            No credit card
+          </div>
+          <div class="trust-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Rs. 0 total cost
+          </div>
+          <div class="trust-item">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Open source
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: animated feature cards -->
+      <div class="hero-right">
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(43,125,233,0.12)">💬</div>
+          <div>
+            <div class="feat-name">Live Chat</div>
+            <div class="feat-desc">Channels, DMs, emoji reactions. Zero-latency via Socket.io.</div>
+            <div class="live-badge" style="background:rgba(34,197,94,0.1);border:0.5px solid rgba(34,197,94,0.2);color:var(--success)">
+              <span class="live-dot" style="background:var(--success)"></span>4 members online
+            </div>
+          </div>
+          <div class="feat-badge" style="background:rgba(43,125,233,0.12);color:#5aa3e8">Socket.io</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(124,111,247,0.12)">🤖</div>
+          <div>
+            <div class="feat-name">AI Writing Assistant</div>
+            <div class="feat-desc">Google Gemini — /write, /summarize or /fix inside any doc.</div>
+            <div class="typing-line">
+              <span class="typing-word" id="typing-word"></span>
+              <span class="tcursor"></span>
+            </div>
+          </div>
+          <div class="feat-badge" style="background:rgba(124,111,247,0.12);color:#a78bfa">Gemini AI</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(245,158,11,0.12)">📋</div>
+          <div style="flex:1">
+            <div class="feat-name">Kanban Board</div>
+            <div class="feat-desc">Drag & drop cards To Do → Done. Live sync for all members.</div>
+            <div class="prog-bar"><div class="prog-fill"></div></div>
+            <div style="display:flex;justify-content:space-between;margin-top:4px">
+              <span style="font-size:9px;color:var(--muted)">Sprint progress</span>
+              <span style="font-size:9px;color:var(--muted)" id="prog-pct">0%</span>
+            </div>
+          </div>
+          <div class="feat-badge" style="background:rgba(245,158,11,0.1);color:#fbbf24">dnd-kit</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(34,197,94,0.1)">📹</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;flex:1">
+            <div>
+              <div class="feat-name">Video & Voice Calls</div>
+              <div class="feat-desc">Peer-to-peer via WebRTC + PeerJS. No third-party, always free.</div>
+            </div>
+            <div class="orbit-wrap" style="flex-shrink:0;margin-top:2px">
+              <div class="orbit-c"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+              <div class="orbit-dot"></div>
+            </div>
+          </div>
+          <div class="feat-badge" style="background:rgba(34,197,94,0.1);color:#4ade80">WebRTC</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon" style="background:rgba(239,68,68,0.1)">📄</div>
+          <div>
+            <div class="feat-name">Collaborative Docs</div>
+            <div class="feat-desc">Real-time co-editing with live cursors using TipTap + Yjs CRDT.</div>
+            <div class="live-badge" style="background:rgba(239,68,68,0.08);border:0.5px solid rgba(239,68,68,0.2);color:#f87171">
+              <span class="live-dot" style="background:#f87171;box-shadow:0 0 6px #f87171"></span>3 editors live
+            </div>
+          </div>
+          <div class="feat-badge" style="background:rgba(239,68,68,0.1);color:#f87171">TipTap</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat"><div class="stat-n">10<span>+</span></div><div class="stat-l">Features</div></div>
+      <div class="stat"><div class="stat-n">4</div><div class="stat-l">Members</div></div>
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l">Weeks</div></div>
+      <div class="stat"><div class="stat-n">Rs.<span>0</span></div><div class="stat-l">Cost</div></div>
+      <div class="stat"><div class="stat-n">MERN</div><div class="stat-l">Stack</div></div>
+    </div>
+  </div>
+
+  <!-- ── FEATURES PAGE ── -->
+  <div class="page" id="page-features">
+    <div class="feat-page">
+      <div class="page-eyebrow"><span></span>What's included</div>
+      <h2 class="page-title">All the tools your team needs</h2>
+      <p class="page-sub">Stop switching between 5 apps. SyncSpace brings everything into one free platform.</p>
+      <div class="feat-grid">
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(43,125,233,0.12)">💬</div><div class="fg-name">Live Chat</div><p class="fg-desc">Channels, DMs, typing indicators, emoji reactions. Socket.io powered, zero latency.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(43,125,233,0.12);color:#5aa3e8">Socket.io</span><span class="fg-tag" style="background:rgba(43,125,233,0.08);color:#5aa3e8">Real-time</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(239,68,68,0.1)">📄</div><div class="fg-name">Collaborative Docs</div><p class="fg-desc">Live cursors, real-time co-editing via TipTap + Yjs CRDT. AI slash commands built in.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(239,68,68,0.1);color:#f87171">TipTap</span><span class="fg-tag" style="background:rgba(239,68,68,0.08);color:#f87171">Yjs</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(245,158,11,0.12)">📋</div><div class="fg-name">Kanban Board</div><p class="fg-desc">Drag & drop task cards across columns. Labels, assignees, due dates, live card sync.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24">dnd-kit</span><span class="fg-tag" style="background:rgba(245,158,11,0.08);color:#fbbf24">Live sync</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(124,111,247,0.12)">🤖</div><div class="fg-name">AI Writing Assistant</div><p class="fg-desc">Google Gemini 1.5 Flash. Type /write, /summarize or /fix inside any document.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(124,111,247,0.12);color:#a78bfa">Gemini AI</span><span class="fg-tag" style="background:rgba(124,111,247,0.08);color:#a78bfa">Free API</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(0,212,255,0.08)">💻</div><div class="fg-name">Live Code Editor</div><p class="fg-desc">Monaco Editor — the same engine as VS Code. Multi-language, collaborative in real time.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(0,212,255,0.08);color:#00d4ff">Monaco</span><span class="fg-tag" style="background:rgba(0,212,255,0.06);color:#00d4ff">VS Code</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(34,197,94,0.1)">📹</div><div class="fg-name">Video & Voice Calls</div><p class="fg-desc">Peer-to-peer WebRTC + PeerJS. No Zoom, no cost. Runs entirely in the browser.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(34,197,94,0.1);color:#4ade80">WebRTC</span><span class="fg-tag" style="background:rgba(34,197,94,0.08);color:#4ade80">PeerJS</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(245,158,11,0.1)">📊</div><div class="fg-name">Analytics Dashboard</div><p class="fg-desc">Team productivity charts: tasks, messages, active hours. Powered by Chart.js.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(245,158,11,0.1);color:#fbbf24">Chart.js</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(43,125,233,0.1)">🔔</div><div class="fg-name">Real-time Notifications</div><p class="fg-desc">Instant in-app alerts for mentions, assignments, edits — via Socket.io events.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(43,125,233,0.1);color:#5aa3e8">Socket.io</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(124,111,247,0.1)">🏢</div><div class="fg-name">Workspace Management</div><p class="fg-desc">Create workspaces, invite by email, assign roles: Owner, Admin, Member, Guest.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(124,111,247,0.1);color:#a78bfa">JWT Auth</span><span class="fg-tag" style="background:rgba(124,111,247,0.08);color:#a78bfa">Roles</span></div></div>
+        <div class="fg-card"><div class="fg-icon" style="background:rgba(239,68,68,0.08)">📎</div><div class="fg-name">File Sharing</div><p class="fg-desc">Upload images & files in chat. Stored on Cloudinary with instant preview — free forever.</p><div class="fg-tags"><span class="fg-tag" style="background:rgba(239,68,68,0.08);color:#f87171">Cloudinary</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HOW IT WORKS PAGE ── -->
+  <div class="page" id="page-how">
+    <div class="how-page">
+      <div class="page-eyebrow"><span></span>Simple setup</div>
+      <h2 class="page-title">Up and running in minutes</h2>
+      <p class="page-sub">No downloads, no config. Open browser, create workspace, invite your team — done.</p>
+      <div class="how-steps-grid">
+        <div class="how-step"><div class="step-num">01</div><div class="step-title">Create Workspace</div><p class="step-desc">Register for free and set up your team workspace in seconds. No card required.</p></div>
+        <div class="how-step"><div class="step-num">02</div><div class="step-title">Invite Teammates</div><p class="step-desc">Paste emails, send invites, assign roles. Everyone joins the workspace instantly.</p></div>
+        <div class="how-step"><div class="step-num">03</div><div class="step-title">Collaborate Live</div><p class="step-desc">Chat, edit docs together, build kanban boards — all updating live via Socket.io.</p></div>
+        <div class="how-step"><div class="step-num">04</div><div class="step-title">Track Progress</div><p class="step-desc">View analytics, monitor sprint tasks, keep your whole team perfectly in sync.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT PAGE ── -->
+  <div class="page" id="page-about">
+    <div class="about-page">
+      <div class="page-eyebrow"><span></span>About</div>
+      <h2 class="page-title">Built by students, for students</h2>
+      <p class="page-sub">4 Computer Engineering students at Tribhuvan University. Total project cost: Rs. 0.</p>
+      <div class="team-grid">
+        <div class="team-card"><div class="t-av" style="background:linear-gradient(135deg,#0f3460,#1a6bc4)">M1</div><div class="t-name">Member 1</div><div class="t-role">Full Stack Lead</div><span class="t-tag" style="background:rgba(43,125,233,0.12);color:#5aa3e8">MERN Stack</span></div>
+        <div class="team-card"><div class="t-av" style="background:linear-gradient(135deg,#1a6bc4,#2b7de9)">M2</div><div class="t-name">Member 2</div><div class="t-role">Frontend UI Dev</div><span class="t-tag" style="background:rgba(34,197,94,0.1);color:#4ade80">HTML/CSS/JS</span></div>
+        <div class="team-card"><div class="t-av" style="background:linear-gradient(135deg,#534AB7,#7c6ff7)">M3</div><div class="t-name">Member 3</div><div class="t-role">Board & Docs Dev</div><span class="t-tag" style="background:rgba(124,111,247,0.15);color:#a78bfa">Board + Report</span></div>
+        <div class="team-card"><div class="t-av" style="background:linear-gradient(135deg,#854F0B,#f59e0b)">M4</div><div class="t-name">Member 4</div><div class="t-role">Design & Docs Lead</div><span class="t-tag" style="background:rgba(245,158,11,0.12);color:#fbbf24">Design + PPT</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<script src="landing-logo.js"></script>
+</body>
+</html>
